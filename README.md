@@ -1,7 +1,6 @@
-# Threads (`th`)
+# Threads
 
-A minimal, local, dependency-aware issue tracker for humans and coding agents,
-written in Rust. One SQLite database, no git, no network, no daemons.
+A minimal, local, dependency-aware issue tracker for agents.
 
 ## Install
 
@@ -11,6 +10,8 @@ cargo install --path .
 
 ## Usage
 
+This is minimal 'beads' in 2k lines of rust.
+
 ```bash
 th init                              # create a .threads/ store here
 th create "Fix login bug" -t bug -p 1
@@ -19,5 +20,3 @@ th update <id> --claim               # assign to yourself and mark in progress
 th close <id> -r "what was done"
 ```
 
-Add `--json` to any command for machine-readable output. See
-[THREADS.md](THREADS.md) for the full specification.
