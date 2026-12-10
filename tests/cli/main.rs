@@ -1,5 +1,11 @@
 //! Integration tests: each module drives the real `th` binary.
 
+#![expect(
+    clippy::unwrap_used,
+    clippy::indexing_slicing,
+    reason = "test helpers outside #[test] fns should fail loudly on broken setup"
+)]
+
 mod close_reopen;
 mod comment;
 mod concurrency;

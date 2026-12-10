@@ -1,6 +1,6 @@
 # PLAN.md: Threads (`th`) implementation plan
 
-> Source of truth: `/Users/connor/Projects/Threads/THREADS.md`. This plan implements that spec exactly. Section references such as §3.4 point into it. Wherever the spec is silent, §11 of this plan states the resolution, and the implementation follows that resolution.
+> Source of truth: `THREADS.md`. This plan implements that spec exactly. Section references such as §3.4 point into it. Wherever the spec is silent, §11 of this plan states the resolution, and the implementation follows that resolution.
 
 ---
 
@@ -1077,10 +1077,10 @@ Approximate production-line budget:
 
 ### Critical Files for Implementation
 
-- /Users/connor/Projects/Threads/THREADS.md (authoritative spec)
-- /Users/connor/Projects/Threads/src/store/mod.rs (unit-of-work `Store::write`, BEGIN IMMEDIATE, saves only changed issues)
-- /Users/connor/Projects/Threads/src/model/snapshot.rs (in-memory domain: lookup, `modify`, blocked/ready, details)
-- /Users/connor/Projects/Threads/src/model/issue.rs (Issue/Comment serde shape = the JSON contract, invariants)
-- /Users/connor/Projects/Threads/src/commands/import.rs (all-or-nothing import reusing `check_dependency`/`check_parent`)
-- /Users/connor/Projects/Threads/src/repr/text.rs (§6.1 line and §6.3 detail block)
+- THREADS.md (authoritative spec)
+- src/store/mod.rs (unit-of-work `Store::write`, BEGIN IMMEDIATE, saves only changed issues)
+- src/model/snapshot.rs (in-memory domain: lookup, `modify`, blocked/ready, details)
+- src/model/issue.rs (Issue/Comment serde shape = the JSON contract, invariants)
+- src/commands/import.rs (all-or-nothing import reusing `check_dependency`/`check_parent`)
+- src/repr/text.rs (§6.1 line and §6.3 detail block)
 

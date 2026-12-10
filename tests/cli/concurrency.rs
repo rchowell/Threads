@@ -10,10 +10,7 @@ const CREATORS: usize = 20;
 
 /// Starts every command before waiting on any of them.
 fn run_in_parallel(commands: Vec<Command>) -> Vec<Run> {
-    #[expect(
-        clippy::needless_collect,
-        reason = "spawn every child before waiting so they race"
-    )]
+    // Collect so every child is spawned before any is waited on; they must race.
     let children: Vec<_> = commands
         .into_iter()
         .map(|mut command| {

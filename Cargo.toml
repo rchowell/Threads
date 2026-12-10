@@ -4,6 +4,10 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Minimal local issue tracker for humans and coding agents"
+authors = ["R. Conner Howell"]
+license = "Apache-2.0"
+repository = "https://github.com/rchowell/Threads"
+readme = "README.md"
 publish = false
 
 [[bin]]
