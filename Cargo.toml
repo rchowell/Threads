@@ -1,0 +1,88 @@
+[package]
+name = "threads"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Minimal local issue tracker for humans and coding agents"
+publish = false
+
+[[bin]]
+name = "th"
+path = "src/main.rs"
+
+[dependencies]
+clap       = { version = "4.6", default-features = false, features = ["std", "derive", "help", "usage", "error-context", "suggestions"] }
+rusqlite   = { version = "0.43", features = ["bundled"] }
+serde      = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono     = { version = "0.4", default-features = false, features = ["clock", "std"] }
+getrandom  = "0.4"
+thiserror  = "2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints.rust]
+unsafe_code                    = "forbid"
+missing_debug_implementations  = "deny"
+rust_2018_idioms               = { level = "deny", priority = -1 }
+unused_qualifications          = "deny"
+unused_lifetimes               = "deny"
+unused_macro_rules             = "deny"
+let_underscore_drop            = "deny"
+redundant_lifetimes            = "deny"
+trivial_casts                  = "deny"
+trivial_numeric_casts          = "deny"
+
+[lints.clippy]
+# Lint groups: everything on, as errors.
+all      = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+nursery  = { level = "deny", priority = -1 }
+cargo    = { level = "deny", priority = -1 }
+
+# Group lints that do not fit this crate.
+module_name_repetitions  = "allow"   # model::IssueId inside model/id.rs is fine
+missing_errors_doc       = "allow"   # binary crate; every fn returns crate::Result
+must_use_candidate       = "allow"   # binary crate; no external callers
+multiple_crate_versions  = "allow"   # transitive duplicates are outside our control
+
+# Curated restriction lints.
+allow_attributes                 = "deny"   # use #[expect], which fails when stale
+allow_attributes_without_reason  = "deny"
+as_conversions                   = "deny"
+clone_on_ref_ptr                 = "deny"
+dbg_macro                        = "deny"
+empty_drop                       = "deny"
+empty_structs_with_brackets      = "deny"
+exit                             = "deny"
+expect_used                      = "deny"
+get_unwrap                       = "deny"
+if_then_some_else_none           = "deny"
+indexing_slicing                 = "deny"
+lossy_float_literal              = "deny"
+map_err_ignore                   = "deny"
+mem_forget                       = "deny"
+missing_assert_message           = "allow"  # assert_eq! diffs already explain failures
+mixed_read_write_in_expression   = "deny"
+panic                            = "deny"
+print_stderr                     = "deny"
+print_stdout                     = "deny"
+rc_buffer                        = "deny"
+redundant_type_annotations       = "deny"
+rest_pat_in_fully_bound_structs  = "deny"
+same_name_method                 = "deny"
+semicolon_inside_block           = "deny"
+str_to_string                    = "deny"
+string_slice                     = "deny"
+todo                             = "deny"
+try_err                          = "deny"
+undocumented_unsafe_blocks       = "deny"
+unimplemented                    = "deny"
+unneeded_field_pattern           = "deny"
+unreachable                      = "deny"
+unused_result_ok                 = "deny"
+unwrap_used                      = "deny"
+verbose_file_reads               = "deny"
+wildcard_enum_match_arm          = "deny"
+too_many_lines                   = "deny"
