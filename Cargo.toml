@@ -86,3 +86,10 @@ unwrap_used                      = "deny"
 verbose_file_reads               = "deny"
 wildcard_enum_match_arm          = "deny"
 too_many_lines                   = "deny"
+
+[profile.release]
+opt-level     = "z"     # optimize for size; th is startup-bound, not compute-bound
+lto           = "fat"
+codegen-units = 1
+panic         = "abort"
+strip         = true
